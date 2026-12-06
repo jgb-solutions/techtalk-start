@@ -1,11 +1,11 @@
-import { getAbsoluteUrl, getFileUrl, getWebpUrl } from "~/utils/files"
+import { getAbsoluteUrl, getEpisodeImageUrl, getFileUrl, getSpeakerImageUrl } from "~/utils/files"
 
 import * as data from '~/data'
 
 
 export function fetchEpisodes() {
   return data.episodes.map(({ image, collectionId, id, title }) => {
-    const episodeImageUrl = getWebpUrl({ field: image, collectionId, modelId: id })
+    const episodeImageUrl = getEpisodeImageUrl({ field: image, collectionId, modelId: id })
 
     return {
       imageUrl: episodeImageUrl,
@@ -21,7 +21,7 @@ export async function fetchEpisode(episodeId: string) {
 
   if (!episode) throw new Error("Episode not found!")
 
-  const episodeImageUrl = getWebpUrl({
+  const episodeImageUrl = getEpisodeImageUrl({
     modelId: episode.id,
     field: episode.image,
     collectionId: episode.collectionId
@@ -37,7 +37,7 @@ export async function fetchEpisode(episodeId: string) {
     imageUrl: episodeImageUrl,
     ogImageUrl: episodeOgImageUrl,
     speakers: data.speakers.filter(s => s.episodes.includes(episodeId)).map(({ image, id, collectionId, ...speaker }) => {
-      const speakerImageUrl = getWebpUrl({ modelId: id, field: image, collectionId })
+      const speakerImageUrl = getSpeakerImageUrl({ modelId: id, field: image, collectionId })
       return {
         imageUrl: speakerImageUrl,
         id,
@@ -55,7 +55,7 @@ export async function fetchEpisode(episodeId: string) {
 
 export async function fetchSpeakers() {
   return data.speakers.map(({ image, id, collectionId, ...speaker }) => {
-    const speakerImageUrl = getWebpUrl({ modelId: id, field: image, collectionId })
+    const speakerImageUrl = getSpeakerImageUrl({ modelId: id, field: image, collectionId })
 
     return {
       bio: '',
@@ -77,7 +77,7 @@ export async function fetchSpeaker(speakerId: string) {
 
   if (!speaker) throw new Error("Speaker not found")
 
-  const speakerImageUrl = getWebpUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId })
+  const speakerImageUrl = getSpeakerImageUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId })
   const speakerOgImageUrl = getAbsoluteUrl(getFileUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId }))
   const speakerEpisodes = data.episodes.filter(e => e.speakers.includes(speaker.id))
 
@@ -86,7 +86,7 @@ export async function fetchSpeaker(speakerId: string) {
     imageUrl: speakerImageUrl,
     ogImageUrl: speakerOgImageUrl,
     episodes: speakerEpisodes.sort((a, b) => new Date(a.date) < new Date(b.date) ? 1 : -1).map(({ image, id, collectionId, ...episode }) => {
-      const episodeImageUrl = getWebpUrl({ modelId: id, field: image, collectionId })
+      const episodeImageUrl = getEpisodeImageUrl({ modelId: id, field: image, collectionId })
       return {
         id,
         title: episode.title,
