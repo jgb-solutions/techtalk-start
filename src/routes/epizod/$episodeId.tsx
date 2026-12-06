@@ -44,7 +44,7 @@ export const Route = createFileRoute('/epizod/$episodeId')({
       meta: [...seo({
         title: episode.title,
         description: episode.description || removeHtmlTags(episode.content),
-        image: episode.imageUrl,
+        image: episode.ogImageUrl,
       }),
       ]
     }

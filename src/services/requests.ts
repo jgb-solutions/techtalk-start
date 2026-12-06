@@ -1,22 +1,14 @@
-import { getFileUrl } from "~/utils/files"
+import { getAbsoluteUrl, getFileUrl, getWebpUrl } from "~/utils/files"
 
 import * as data from '~/data'
 
-import getPhotonUrl from "~/utils/photon"
-import { EPISODE_IMAGE_QUALITY, EPISODE_IMAGE_SIZE } from "~/utils/constants"
 
 export function fetchEpisodes() {
   return data.episodes.map(({ image, collectionId, id, title }) => {
-    const episodeImageUrl = getFileUrl({ field: image, collectionId, modelId: id })
-    const episodeCdnImageUrl = getPhotonUrl({
-      src: episodeImageUrl,
-      quality: EPISODE_IMAGE_QUALITY,
-      width: EPISODE_IMAGE_SIZE
-    })
+    const episodeImageUrl = getWebpUrl({ field: image, collectionId, modelId: id })
 
     return {
       imageUrl: episodeImageUrl,
-      cdnImageUrl: episodeCdnImageUrl,
       title,
       id,
     }
@@ -29,23 +21,25 @@ export async function fetchEpisode(episodeId: string) {
 
   if (!episode) throw new Error("Episode not found!")
 
-  const episodeImageUrl = getFileUrl({
+  const episodeImageUrl = getWebpUrl({
     modelId: episode.id,
     field: episode.image,
     collectionId: episode.collectionId
   })
 
-  const episodeCdnImageUrl = getPhotonUrl({ src: episodeImageUrl, quality: 100, width: 500 })
+  const episodeOgImageUrl = getAbsoluteUrl(getFileUrl({
+    modelId: episode.id,
+    field: episode.image,
+    collectionId: episode.collectionId
+  }))
 
   return {
     imageUrl: episodeImageUrl,
-    cdnImageUrl: episodeCdnImageUrl,
+    ogImageUrl: episodeOgImageUrl,
     speakers: data.speakers.filter(s => s.episodes.includes(episodeId)).map(({ image, id, collectionId, ...speaker }) => {
-      const speakerImageUrl = getFileUrl({ modelId: id, field: image, collectionId })
-      const speakerCdnImageUrl = getPhotonUrl({ src: speakerImageUrl, quality: 100, width: 48 })
+      const speakerImageUrl = getWebpUrl({ modelId: id, field: image, collectionId })
       return {
         imageUrl: speakerImageUrl,
-        cdnImageUrl: speakerCdnImageUrl,
         id,
         name: speaker.name
       }
@@ -61,13 +55,11 @@ export async function fetchEpisode(episodeId: string) {
 
 export async function fetchSpeakers() {
   return data.speakers.map(({ image, id, collectionId, ...speaker }) => {
-    const speakerImageUrl = getFileUrl({ modelId: id, field: image, collectionId })
-    const speakerCdnImageUrl = getPhotonUrl({ src: speakerImageUrl, quality: 100, width: 200 })
+    const speakerImageUrl = getWebpUrl({ modelId: id, field: image, collectionId })
 
     return {
       bio: '',
       imageUrl: speakerImageUrl,
-      cdnImageUrl: speakerCdnImageUrl,
       name: speaker.name,
       id,
       youtube: speaker.youtube,
@@ -85,22 +77,20 @@ export async function fetchSpeaker(speakerId: string) {
 
   if (!speaker) throw new Error("Speaker not found")
 
-  const speakerImageUrl = getFileUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId })
-  const speakerCdnImageUrl = getPhotonUrl({ src: speakerImageUrl, quality: 100, width: 200 })
+  const speakerImageUrl = getWebpUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId })
+  const speakerOgImageUrl = getAbsoluteUrl(getFileUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId }))
   const speakerEpisodes = data.episodes.filter(e => e.speakers.includes(speaker.id))
 
   return {
     ...speaker,
     imageUrl: speakerImageUrl,
-    cdnImageUrl: speakerCdnImageUrl,
+    ogImageUrl: speakerOgImageUrl,
     episodes: speakerEpisodes.sort((a, b) => new Date(a.date) < new Date(b.date) ? 1 : -1).map(({ image, id, collectionId, ...episode }) => {
-      const episodeImageUrl = getFileUrl({ modelId: id, field: image, collectionId })
-      const episodeCdnImageUrl = getPhotonUrl({ src: episodeImageUrl, quality: 100, width: 250 })
+      const episodeImageUrl = getWebpUrl({ modelId: id, field: image, collectionId })
       return {
         id,
         title: episode.title,
         imageUrl: episodeImageUrl,
-        cdnImageUrl: episodeCdnImageUrl,
         description: episode.description,
       }
     })
