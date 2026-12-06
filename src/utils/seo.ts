@@ -1,11 +1,10 @@
 import { SITE_URL, X_HANDLE } from "./constants"
-import getPhotonUrl from "./photon"
 
 export const seo = ({
   title,
   description,
   keywords,
-  image = getPhotonUrl({ src: `${SITE_URL}/assets/images/grunged-mockup.jpg` }),
+  image = `${SITE_URL}/assets/images/grunged-mockup.jpg`,
 }: {
   title: string
   description?: string
