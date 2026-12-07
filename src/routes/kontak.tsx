@@ -20,11 +20,12 @@ export const Route = createFileRoute('/kontak')({
     })
 
     return {
-      meta: [...meta, jsonLd(breadcrumbJsonLd([
+      meta,
+      links,
+      scripts: [jsonLd(breadcrumbJsonLd([
         { name: 'Akèy', path: '/' },
         { name: 'Kontak', path: '/kontak' },
       ]))],
-      links,
     }
   },
 })

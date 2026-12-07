@@ -5,6 +5,7 @@ import Title from '~/components/Title'
 import * as api from '~/services/requests'
 import { clx } from '~/utils/helpers'
 import { seo } from '~/utils/seo'
+import { breadcrumbJsonLd, jsonLd } from '~/utils/jsonld'
 
 export const Route = createFileRoute('/panelis/')({
   component: Home,
@@ -14,13 +15,19 @@ export const Route = createFileRoute('/panelis/')({
     return { speakers }
   },
   head: () => {
+    const { meta, links } = seo({
+      title: "Tech Talk: Panelis",
+      description: `Paj tout panelis nan Tech Talk`,
+      path: "/panelis",
+    })
 
     return {
-      meta: [...seo({
-        title: "Tech Talk: Panelis",
-        description: `Paj tout panelis nan Tech Talk`,
-      }),
-      ]
+      meta,
+      links,
+      scripts: [jsonLd(breadcrumbJsonLd([
+        { name: 'Akèy', path: '/' },
+        { name: 'Panelis', path: '/panelis' },
+      ]))],
     }
   },
 })

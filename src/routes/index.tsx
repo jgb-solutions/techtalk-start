@@ -27,8 +27,9 @@ export const Route = createFileRoute('/')({
     })
 
     return {
-      meta: [...meta, jsonLd(websiteJsonLd()), jsonLd(organizationJsonLd())],
+      meta,
       links,
+      scripts: [jsonLd(websiteJsonLd()), jsonLd(organizationJsonLd())],
     }
   },
 })
