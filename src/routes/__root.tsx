@@ -11,8 +11,6 @@ import Header from "../components/Header"
 import Footer from "../components/Footer"
 import type { ReactNode } from 'react'
 
-import { SITE_NAME } from '~/utils/constants'
-import { seo } from '~/utils/seo'
 import RunInProduction from '~/components/RunInProduction'
 import { CloudflareAnalytics } from '~/components/CloudflareAnalytics'
 
@@ -26,10 +24,6 @@ export const Route = createRootRoute({
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      ...seo({
-        title: SITE_NAME,
-        description: SITE_NAME
-      }),
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
