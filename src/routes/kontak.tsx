@@ -5,18 +5,29 @@ import { FaFacebook, FaInstagram, FaLinkedin, FaXTwitter, FaYoutube } from 'reac
 import Container from '~/components/Container'
 import Title from '~/components/Title'
 import { seo } from '~/utils/seo'
+import { breadcrumbJsonLd, jsonLd } from '~/utils/jsonld'
 import { SITE_FACEBOOK_URL, SITE_INSTAGRAM_URL, SITE_LINKEDIN_URL, SITE_X_URL, SITE_YOUTUBE_URL } from '~/utils/constants'
 
 const EMAIL = 'services@jgb.solutions'
 
 export const Route = createFileRoute('/kontak')({
   component: Kontak,
-  head: () => ({
-    meta: seo({
+  head: () => {
+    const { meta, links } = seo({
       title: 'Tech Talk: Kontak',
       description: 'Kontakte nou nan Tech Talk, yon pòdkas ki pale sou teknoloji an kreyòl. Ekri nou pa imèl oswa sou rezo sosyal yo.',
-    }),
-  }),
+      path: '/kontak',
+    })
+
+    return {
+      meta,
+      links,
+      scripts: [jsonLd(breadcrumbJsonLd([
+        { name: 'Akèy', path: '/' },
+        { name: 'Kontak', path: '/kontak' },
+      ]))],
+    }
+  },
 })
 
 const SOCIALS = [

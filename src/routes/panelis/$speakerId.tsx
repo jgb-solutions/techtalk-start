@@ -2,8 +2,10 @@ import { createFileRoute } from '@tanstack/react-router'
 import Container from '~/components/Container'
 import EpisodeCard from '~/components/EpisodeCard'
 import * as api from '~/services/requests'
-import { removeHtmlTags, getSpeakerNickname } from '~/utils/helpers'
+import { stripHtml, getSpeakerNickname } from '~/utils/helpers'
 import { seo } from '~/utils/seo'
+import { SITE_URL } from '~/utils/constants'
+import { breadcrumbJsonLd, jsonLd, personJsonLd } from '~/utils/jsonld'
 import Speaker from '~/components/Speaker'
 
 
@@ -20,13 +22,34 @@ export const Route = createFileRoute('/panelis/$speakerId')({
 
     const { speaker } = loaderData
 
+    const path = `/panelis/${speaker.id}`
+    const title = `${speaker.name} (${getSpeakerNickname(speaker)})`
+    const description = stripHtml(speaker.bio) || `${speaker.name}, panelis nan Tech Talk, yon pòdkas ki pale sou teknoloji an kreyòl.`
+    const { meta, links } = seo({
+      title,
+      description,
+      path,
+      image: speaker.ogImageUrl,
+      type: 'profile',
+    })
+
     return {
-      meta: [...seo({
-        title: `${speaker.name} (${getSpeakerNickname(speaker)})`,
-        description: removeHtmlTags(speaker.bio),
-        image: speaker.ogImageUrl,
-      }),
-      ]
+      meta,
+      links,
+      scripts: [
+        jsonLd(personJsonLd({
+          name: speaker.name,
+          url: `${SITE_URL}${path}`,
+          image: speaker.ogImageUrl,
+          description: stripHtml(speaker.bio) || undefined,
+          sameAs: [speaker.youtube, speaker.facebook, speaker.instagram, speaker.linkedin, speaker.x, speaker.website],
+        })),
+        jsonLd(breadcrumbJsonLd([
+          { name: 'Akèy', path: '/' },
+          { name: 'Panelis', path: '/panelis' },
+          { name: speaker.name, path },
+        ])),
+      ],
     }
   },
 })

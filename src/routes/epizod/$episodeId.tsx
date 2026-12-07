@@ -23,9 +23,10 @@ import {
   getSpeakerNickname,
   getYouTubeIdFromUrl,
   itHas,
-  removeHtmlTags,
+  stripHtml,
 } from '~/utils/helpers'
 import { seo } from '~/utils/seo'
+import { breadcrumbJsonLd, jsonLd, podcastEpisodeJsonLd } from '~/utils/jsonld'
 
 
 export const Route = createFileRoute('/epizod/$episodeId')({
@@ -35,18 +36,38 @@ export const Route = createFileRoute('/epizod/$episodeId')({
 
     return { episode }
   },
-  head: ({ loaderData }) => {
+  head: ({ loaderData, params: { episodeId } }) => {
     if (!loaderData) return {}
 
     const { episode } = loaderData
 
+    const path = `/epizod/${episodeId}`
+    const description = episode.description || stripHtml(episode.content)
+    const { meta, links } = seo({
+      title: episode.title,
+      description,
+      path,
+      image: episode.ogImageUrl,
+      type: 'article',
+    })
+
     return {
-      meta: [...seo({
-        title: episode.title,
-        description: episode.description || removeHtmlTags(episode.content),
-        image: episode.ogImageUrl,
-      }),
-      ]
+      meta,
+      links,
+      scripts: [
+        jsonLd(podcastEpisodeJsonLd({
+          name: episode.title,
+          description,
+          image: episode.ogImageUrl,
+          datePublished: new Date(episode.date).toISOString(),
+          url: `${SITE_URL}${path}`,
+          videoUrl: episode.youtube || undefined,
+        })),
+        jsonLd(breadcrumbJsonLd([
+          { name: 'Akèy', path: '/' },
+          { name: episode.title, path },
+        ])),
+      ],
     }
   },
 })

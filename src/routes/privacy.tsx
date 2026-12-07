@@ -2,16 +2,27 @@ import { createFileRoute } from '@tanstack/react-router'
 import Container from '~/components/Container'
 import Title from '~/components/Title'
 import { seo } from '~/utils/seo'
+import { breadcrumbJsonLd, jsonLd } from '~/utils/jsonld'
 
 export const Route = createFileRoute('/privacy')({
   component: Kontak,
-  head: () => ({
-    meta: seo({
+  head: () => {
+    const { meta, links } = seo({
       title: 'Tech Talk: Politik Konfidansyalite',
       description:
         'Sa a se yon politik konfidansyalite pou Tech Talk, yon pòdkas sou teknoloji nan kreyòl.',
-    }),
-  }),
+      path: '/privacy',
+    })
+
+    return {
+      meta,
+      links,
+      scripts: [jsonLd(breadcrumbJsonLd([
+        { name: 'Akèy', path: '/' },
+        { name: 'Politik Konfidansyalite', path: '/privacy' },
+      ]))],
+    }
+  },
 })
 
 function Kontak() {

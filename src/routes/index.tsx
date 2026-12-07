@@ -6,6 +6,7 @@ import SpeakerCardCompact from '~/components/SpeakerCardCompact'
 import PodcastPlatform from '~/components/PodcastPlatform'
 import * as api from '~/services/requests'
 import { seo } from '~/utils/seo'
+import { jsonLd, organizationJsonLd, websiteJsonLd } from '~/utils/jsonld'
 
 
 export const Route = createFileRoute('/')({
@@ -18,14 +19,19 @@ export const Route = createFileRoute('/')({
 
     return { episodes, speakers }
   },
-  head: () => ({
-    meta: [
-      ...seo({
-        title: "Tech Talk: Dènye Epizòd",
-        description: "Tech Talk se yon pòdkas ki pale sou teknoloji an kreyòl.",
-      }),
-    ]
-  }),
+  head: () => {
+    const { meta, links } = seo({
+      title: "Tech Talk: Dènye Epizòd",
+      description: "Tech Talk se yon pòdkas ki pale sou teknoloji an kreyòl.",
+      path: "/",
+    })
+
+    return {
+      meta,
+      links,
+      scripts: [jsonLd(websiteJsonLd()), jsonLd(organizationJsonLd())],
+    }
+  },
 })
 
 function Home() {
