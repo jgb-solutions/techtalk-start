@@ -1,6 +1,7 @@
 {
   "name": "techtalk",
   "private": true,
+  "packageManager": "bun@1.4.5",
   "sideEffects": false,
   "type": "module",
   "scripts": {
@@ -11,9 +12,9 @@
     "check": "bun run tsc --noEmit --watch"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.4",
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-start": "^1.169.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-start": "^1.170.1",
     "@vercel/analytics": "^2.0.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "classnames": "^2.5.1",
@@ -28,27 +29,28 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.0",
+    "@babel/core": "^8.1.5",
     "@flydotio/dockerfile": "^0.7.15",
-    "@rolldown/plugin-babel": "^0.3.0",
+    "@rolldown/plugin-babel": "^0.3.2",
     "@tailwindcss/typography": "^0.5.20",
-    "@tanstack/eslint-plugin-router": "^1.162.0",
-    "@tanstack/router-devtools": "^1.167.2",
+    "@tanstack/eslint-plugin-router": "^1.163.0",
+    "@tanstack/router-devtools": "^1.167.5",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.2.1",
-    "autoprefixer": "^10.6.2",
-    "daisyui": "^5.7.50",
+    "@vitejs/plugin-react": "^6.3.1",
+    "autoprefixer": "^10.7.1",
+    "daisyui": "^5.8.3",
     "eslint-plugin-react-compiler": "^19.1.0-rc.2",
-    "postcss": "^8.5.32",
-    "tailwindcss": "^4.3.4",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5",
+    "vite": "^8.4.1",
     "vite-tsconfig-paths": "^6.1.1"
   },
   "overrides": {
-    "vite": "^8.3.5"
+    "vite": "^8.4.1",
+    "postcss-selector-parser": "^6.1.5"
   }
 }
