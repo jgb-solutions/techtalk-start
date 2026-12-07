@@ -1,3 +1,4 @@
+import { notFound } from "@tanstack/react-router"
 import { getAbsoluteUrl, getEpisodeImageUrl, getFileUrl, getSpeakerImageUrl } from "~/utils/files"
 
 import * as data from '~/data'
@@ -19,7 +20,7 @@ export function fetchEpisodes() {
 export async function fetchEpisode(episodeId: string) {
   const episode = data.episodes.find(e => e.id === episodeId)
 
-  if (!episode) throw new Error("Episode not found!")
+  if (!episode) throw notFound()
 
   const episodeImageUrl = getEpisodeImageUrl({
     modelId: episode.id,
@@ -75,7 +76,7 @@ export async function fetchSpeakers() {
 export async function fetchSpeaker(speakerId: string) {
   const speaker = data.speakers.find(s => s.id === speakerId)
 
-  if (!speaker) throw new Error("Speaker not found")
+  if (!speaker) throw notFound()
 
   const speakerImageUrl = getSpeakerImageUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId })
   const speakerOgImageUrl = getAbsoluteUrl(getFileUrl({ modelId: speaker.id, field: speaker.image, collectionId: speaker.collectionId }))
