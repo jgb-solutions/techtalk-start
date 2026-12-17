@@ -1,6 +1,24 @@
 import { appIconPath, appTagline, byCategory, iconPath, otherJgbApps, otherJgbProducts, PLAY_DEVELOPER_URL } from '~/jgb-products'
 import { JgbSolutionsLogo } from './JgbSolutionsLogo'
 
+/** The apps' taglines in Kreyòl, by app id (the feed has none in Kreyòl); an app not listed here shows the feed's English tagline. */
+const TAGLINES_HT: Record<string, string> = {
+  'jgb-tools': 'Zouti gratis pou travay chak jou',
+  cinetta: 'Kote pou gade nenpòt fim oswa seri',
+  musivo: 'Nenpòt chante, atis oswa albòm',
+  'on-air': 'Televizyon, radyo ak podkas an dirèk',
+  'top-facts': 'Top 10 lis ak vrè done',
+}
+
+/** The feed's category names in Kreyòl. */
+const CATEGORIES_HT: Record<string, string> = {
+  Tools: 'Zouti',
+  Entertainment: 'Divètisman',
+  Games: 'Jwèt',
+  Reference: 'Referans',
+  Podcasts: 'Podkas',
+}
+
 /**
  * "Plis nan JGB Solutions" (the company's other products by category, each as its icon and name,
  * framed on three sides) and "Yon pwodwi JGB Solutions", like every JGB product. The list comes
@@ -20,7 +38,7 @@ export default function JgbFooter() {
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-x-8">
           {byCategory(otherJgbProducts('techtalk')).map(({ category, products }) => (
             <div key={category}>
-              <h3 className="mb-3 text-xs font-semibold text-white/60">{category}</h3>
+              <h3 className="mb-3 text-xs font-semibold text-white/60">{CATEGORIES_HT[category] ?? category}</h3>
               <ul className="space-y-3">
                 {products.map((product) => {
                   const icon = iconPath(product)
@@ -55,31 +73,32 @@ export default function JgbFooter() {
             <h3 id="footer-jgb-apps" className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
               Aplikasyon nou yo sou Google Play
             </h3>
-            <ul className="grid gap-3 sm:grid-cols-2">
+            <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2">
               {apps.map(({ app, url }) => {
                 const icon = appIconPath(app)
                 return (
-                  <li key={app.id} className="flex min-w-0 items-start gap-4 rounded-2xl border border-white/15 bg-white/5 p-4">
+                  <li key={app.id} className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-3 sm:[&:first-child:nth-last-child(odd)]:col-span-2">
                     {icon ? (
-                      <img src={icon} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-xl" />
+                      <img src={icon} alt="" width={44} height={44} loading="lazy" className="size-10 shrink-0 rounded-xl sm:size-11" />
                     ) : (
-                      <span aria-hidden="true" className="size-12 shrink-0 rounded-xl bg-white/10" />
+                      <span aria-hidden="true" className="size-10 shrink-0 rounded-xl bg-white/10 sm:size-11" />
                     )}
-                    <div className="min-w-0">
-                      <p className="font-bold text-white">{app.name}</p>
-                      <p className="mt-0.5 text-xs text-white/60">{appTagline(app, 'en')}</p>
-                      <a href={url} target="_blank" rel="noopener noreferrer" className="mt-2 block w-fit rounded-lg transition-opacity hover:opacity-90">
-                        <img
-                          src="/badges/google-play-en.png"
-                          alt={`Telechaje ${app.name} sou Google Play`}
-                          width={646}
-                          height={250}
-                          loading="lazy"
-                          decoding="async"
-                          className="block h-12 w-auto max-w-none"
-                        />
-                      </a>
+                    <div className="min-w-0 flex-1">
+                      <p className="font-bold whitespace-nowrap text-white">{app.name}</p>
+                      <p className="mt-0.5 line-clamp-2 text-xs text-white/60">{TAGLINES_HT[app.id] ?? appTagline(app, 'ht')}</p>
                     </div>
+                    {/* Pinned right and centred; the PNG's clear space sits over the card's padding. */}
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="-my-1 -mr-1.5 block shrink-0 rounded-lg transition-opacity hover:opacity-90">
+                      <img
+                        src="/badges/google-play-en.png"
+                        alt={`Telechaje ${app.name} sou Google Play`}
+                        width={646}
+                        height={250}
+                        loading="lazy"
+                        decoding="async"
+                        className="block aspect-[646/250] h-11 w-auto max-w-none sm:h-12"
+                      />
+                    </a>
                   </li>
                 )
               })}
