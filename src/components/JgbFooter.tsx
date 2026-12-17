@@ -77,7 +77,7 @@ export default function JgbFooter() {
               {apps.map(({ app, url }) => {
                 const icon = appIconPath(app)
                 return (
-                  <li key={app.id} className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-3 sm:[&:first-child:nth-last-child(odd)]:col-span-2">
+                  <li key={app.id} className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-3">
                     {icon ? (
                       <img src={icon} alt="" width={44} height={44} loading="lazy" className="size-10 shrink-0 rounded-xl sm:size-11" />
                     ) : (
