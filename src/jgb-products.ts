@@ -75,3 +75,99 @@ export function byCategory(products: readonly JgbProduct[]): { category: string;
 
 /** Every JGB product except the one showing the list. */
 export const otherJgbProducts = (currentId: string) => JGB_PRODUCTS.filter((product) => product.id !== currentId)
+
+/**
+ * One of our mobile apps from the feed's optional `apps` list: the "Apps" section, next to the
+ * websites in `products` (owner, 2026-12-12). Only apps live in a store are listed, each linked to
+ * its website by `product`. The footer shows the Google Play ones.
+ */
+export type JgbStoreApp = {
+  id: string
+  /** The id of its website in `products` (its icon is saved under that id, see iconPath). */
+  product: string
+  name: string
+  /** In English; `taglines` has other languages (`appTagline` picks one). */
+  tagline: string
+  taglines: Record<string, string>
+  icon: string | null
+  /** Its store pages, in the order to show their badges: at least one (apps with none are left out). */
+  stores: JgbAppStoreLink[]
+}
+
+/** A store an app can be listed in; unknown stores in the feed are left out. */
+export type JgbAppStore = 'googlePlay' | 'appStore' | 'galaxyStore' | 'amazonAppstore'
+export type JgbAppStoreLink = { store: JgbAppStore; url: string }
+
+/** The start of a real app page on each store; a link elsewhere is dropped. */
+const APP_STORE_PREFIXES: Readonly<Record<JgbAppStore, readonly string[]>> = {
+  googlePlay: ['https://play.google.com/store/apps/details?id='],
+  appStore: ['https://apps.apple.com/'],
+  galaxyStore: ['https://galaxystore.samsung.com/detail/'],
+  amazonAppstore: ['https://www.amazon.com/dp/', 'https://www.amazon.com/gp/mas/dl/android?p='],
+}
+
+/** Our Google Play developer page, "All our apps". */
+export const PLAY_DEVELOPER_URL = 'https://play.google.com/store/apps/developer?id=JGB+Solutions'
+
+const startsWith = (value: unknown, prefix: string) => (typeof value === 'string' && value.startsWith(prefix) ? value : null)
+
+/** An app's `stores`: known stores with a real store page, each once, in feed order. */
+function parseStores(value: unknown): JgbAppStoreLink[] {
+  if (!Array.isArray(value)) return []
+  const stores: JgbAppStoreLink[] = []
+  for (const item of value.slice(0, 16)) {
+    if (!isRecord(item) || typeof item.store !== 'string' || !Object.hasOwn(APP_STORE_PREFIXES, item.store)) continue
+    const store = item.store as JgbAppStore
+    if (stores.some((s) => s.store === store)) continue
+    const url = APP_STORE_PREFIXES[store].map((prefix) => startsWith(item.url, prefix)).find(Boolean)
+    if (url) stores.push({ store, url })
+  }
+  return stores
+}
+
+const text = (value: unknown, max: number) => (typeof value === 'string' && value.trim() !== '' ? value.trim().slice(0, max) : null)
+const ID = /^[a-z0-9][a-z0-9-]*$/
+
+/**
+ * Reads the feed's optional `apps` list. Never throws: an older feed without it gives [], and an app
+ * with a bad field, a repeated id or no store left is left out (unknown stores, a repeated store
+ * and links outside that store's own app pages are dropped), so the websites always still show.
+ */
+export function parseApps(feed: unknown): JgbStoreApp[] {
+  if (!isRecord(feed) || !Array.isArray(feed.apps)) return []
+  const seen = new Set<string>()
+  const apps: JgbStoreApp[] = []
+  for (const item of feed.apps.slice(0, 50)) {
+    if (!isRecord(item)) continue
+    const id = text(item.id, 64)
+    const product = text(item.product, 64)
+    const name = text(item.name, 80)
+    const tagline = text(item.tagline, 160)
+    if (!id || !product || !name || !tagline || !ID.test(id) || !ID.test(product) || seen.has(id)) continue
+    const stores = parseStores(item.stores)
+    if (stores.length === 0) continue
+    const taglines: Record<string, string> = {}
+    if (isRecord(item.taglines)) {
+      for (const [code, value] of Object.entries(item.taglines).slice(0, 16)) {
+        const t = text(value, 160)
+        if (/^[a-z]{2,3}$/.test(code) && t) taglines[code] = t
+      }
+    }
+    const icon = typeof item.icon === 'string' && /^https:\/\/.+\.(svg|png)$/.test(item.icon) ? item.icon : null
+    seen.add(id)
+    apps.push({ id, product, name, tagline, taglines, icon, stores })
+  }
+  return apps
+}
+
+export const JGB_APPS: readonly JgbStoreApp[] = parseApps(snapshot)
+
+/** Every app except the one belonging to the product showing the list. */
+export const otherJgbApps = (currentId: string) => JGB_APPS.filter((app) => app.product !== currentId)
+
+/** An app's tagline in `lang` ("fr"), else the English one. */
+export const appTagline = (app: Pick<JgbStoreApp, 'tagline' | 'taglines'>, lang: string) =>
+  (Object.hasOwn(app.taglines, lang) ? app.taglines[lang] : undefined) ?? app.tagline
+
+/** Where the build saved an app's icon: its website's icon file (same feed icon). */
+export const appIconPath = (app: Pick<JgbStoreApp, 'product' | 'icon'>) => iconPath({ id: app.product, icon: app.icon })

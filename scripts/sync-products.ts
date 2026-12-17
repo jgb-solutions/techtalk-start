@@ -6,7 +6,7 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { iconPath, parseProductsFeed, PRODUCTS_FEED_URL } from '../src/jgb-products';
+import { iconPath, parseApps, parseProductsFeed, PRODUCTS_FEED_URL } from '../src/jgb-products';
 
 const SNAPSHOT = fileURLToPath(new URL('../src/jgb-products.json', import.meta.url));
 const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
@@ -14,9 +14,12 @@ const PUBLIC = fileURLToPath(new URL('../public', import.meta.url));
 try {
   const res = await fetch(PRODUCTS_FEED_URL, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const products = parseProductsFeed(await res.json());
-  await writeFile(SNAPSHOT, `${JSON.stringify({ version: 1, products }, null, 2)}\n`);
-  console.log(`JGB products: ${products.length} from ${PRODUCTS_FEED_URL}`);
+  const feed: unknown = await res.json();
+  const products = parseProductsFeed(feed);
+  // The Apps section (optional in the feed): the apps live in a store, kept for the footer's Google Play block.
+  const apps = parseApps(feed);
+  await writeFile(SNAPSHOT, `${JSON.stringify({ version: 1, products, apps }, null, 2)}\n`);
+  console.log(`JGB products: ${products.length} sites and ${apps.length} apps from ${PRODUCTS_FEED_URL}`);
   await mkdir(`${PUBLIC}/jgb-products`, { recursive: true });
   for (const product of products) {
     const path = iconPath(product);

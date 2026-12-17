@@ -3,8 +3,8 @@
   "products": [
     {
       "id": "jgb-tools",
-      "name": "JGB Tools",
-      "tagline": "Free online tools for everyday tasks",
+      "name": "Tools",
+      "tagline": "Free tools for everyday tasks",
       "url": "https://tools.jgb.solutions/",
       "kind": "web-app",
       "category": "Tools",
@@ -13,7 +13,7 @@
     {
       "id": "cinetta",
       "name": "Cinetta",
-      "tagline": "Every movie and show, and where to watch it",
+      "tagline": "Where to watch any title",
       "url": "https://cinetta.app/",
       "kind": "web-app",
       "category": "Entertainment",
@@ -22,7 +22,7 @@
     {
       "id": "musivo",
       "name": "Musivo",
-      "tagline": "Find any song, artist or album",
+      "tagline": "Any song, artist or album",
       "url": "https://musivo.app/",
       "kind": "web-app",
       "category": "Entertainment",
@@ -31,7 +31,7 @@
     {
       "id": "on-air",
       "name": "OnAir",
-      "tagline": "Free live TV, radio and podcasts from around the world",
+      "tagline": "Live TV, radio and podcasts",
       "url": "https://on-air.jgb.solutions/",
       "kind": "web-app",
       "category": "Entertainment",
@@ -39,17 +39,17 @@
     },
     {
       "id": "street-brawl",
-      "name": "Street Brawl",
-      "tagline": "A free fighting game in your browser",
-      "url": "https://streetbrawl.jgb.solutions/",
+      "name": "Dojo Rivals",
+      "tagline": "A free browser fighting game",
+      "url": "https://dojorivals.jgb.solutions/",
       "kind": "game",
       "category": "Games",
-      "icon": "https://jgb.solutions/assets/images/products/street-brawl.svg"
+      "icon": "https://jgb.solutions/assets/images/products/dojo-rivals.svg"
     },
     {
       "id": "domino-club",
       "name": "Domino Club",
-      "tagline": "Live dominoes with friends, free in your browser",
+      "tagline": "Live dominoes with friends",
       "url": "https://domino.jgb.solutions/",
       "kind": "game",
       "category": "Games",
@@ -58,16 +58,25 @@
     {
       "id": "api-playground",
       "name": "API Playground",
-      "tagline": "Explore sample APIs and design your own",
+      "tagline": "Explore and design APIs",
       "url": "https://playground.jgb.solutions/",
       "kind": "web-app",
       "category": "Tools",
       "icon": "https://jgb.solutions/assets/images/products/api-playground.svg"
     },
     {
+      "id": "emojiverse",
+      "name": "Emojiverse",
+      "tagline": "Every emoji, with its meaning",
+      "url": "https://emojiverse.jgb.solutions/",
+      "kind": "web-app",
+      "category": "Tools",
+      "icon": "https://jgb.solutions/assets/images/products/emojiverse.svg"
+    },
+    {
       "id": "top-facts",
       "name": "Top Facts",
-      "tagline": "Top 10 lists of everything, from real data",
+      "tagline": "Top 10 lists from real data",
       "url": "https://top-facts.jgb.solutions/",
       "kind": "media",
       "category": "Reference",
@@ -76,11 +85,107 @@
     {
       "id": "techtalk",
       "name": "Tech Talk",
-      "tagline": "A tech podcast in Haitian Creole",
+      "tagline": "Haitian Creole tech podcast",
       "url": "https://techtalk.jgb.solutions/",
       "kind": "media",
       "category": "Podcasts",
       "icon": "https://jgb.solutions/assets/images/products/techtalk.png"
+    },
+    {
+      "id": "race",
+      "name": "Race",
+      "tagline": "Typing races with friends",
+      "url": "https://race.jgb.solutions/",
+      "kind": "game",
+      "category": "Games",
+      "icon": "https://jgb.solutions/assets/images/products/race.svg"
+    }
+  ],
+  "apps": [
+    {
+      "id": "jgb-tools",
+      "product": "jgb-tools",
+      "name": "Tools",
+      "tagline": "Free tools for everyday tasks",
+      "taglines": {
+        "fr": "Outils gratuits du quotidien",
+        "es": "Herramientas gratis y útiles"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/jgb-tools.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.tools"
+        }
+      ]
+    },
+    {
+      "id": "cinetta",
+      "product": "cinetta",
+      "name": "Cinetta",
+      "tagline": "Where to watch any title",
+      "taglines": {
+        "fr": "Où regarder films et séries",
+        "es": "Dónde ver cualquier título"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/cinetta.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.cinetta"
+        }
+      ]
+    },
+    {
+      "id": "musivo",
+      "product": "musivo",
+      "name": "Musivo",
+      "tagline": "Any song, artist or album",
+      "taglines": {
+        "fr": "Chansons, artistes et albums",
+        "es": "Canciones, artistas y álbumes"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/musivo.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.musivo"
+        }
+      ]
+    },
+    {
+      "id": "on-air",
+      "product": "on-air",
+      "name": "OnAir",
+      "tagline": "Live TV, radio and podcasts",
+      "taglines": {
+        "fr": "TV, radio, podcasts en direct",
+        "es": "TV, radio y pódcasts en vivo"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/on-air.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.onair"
+        }
+      ]
+    },
+    {
+      "id": "top-facts",
+      "product": "top-facts",
+      "name": "Top Facts",
+      "tagline": "Top 10 lists from real data",
+      "taglines": {
+        "fr": "Tops 10 sur données réelles",
+        "es": "Top 10 con datos reales"
+      },
+      "icon": "https://jgb.solutions/assets/images/products/top-facts.svg",
+      "stores": [
+        {
+          "store": "googlePlay",
+          "url": "https://play.google.com/store/apps/details?id=solutions.jgb.topfacts"
+        }
+      ]
     }
   ]
 }
