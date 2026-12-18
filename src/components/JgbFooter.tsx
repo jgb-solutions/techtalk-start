@@ -111,7 +111,6 @@ export default function JgbFooter() {
             >
               Tout aplikasyon nou yo
             </a>
-            <p className="mt-1 text-center text-[11px] text-white/60">Google Play ak logo Google Play se mak komèsyal Google LLC.</p>
           </section>
         )}
       </nav>
