@@ -167,6 +167,10 @@
         {
           "store": "googlePlay",
           "url": "https://play.google.com/store/apps/details?id=solutions.jgb.onair"
+        },
+        {
+          "store": "amazonAppstore",
+          "url": "https://www.amazon.com/dp/B0HXT5TVJM"
         }
       ]
     },

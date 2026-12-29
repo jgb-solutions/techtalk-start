@@ -27,7 +27,8 @@ const CATEGORIES_HT: Record<string, string> = {
 export default function JgbFooter() {
   const apps = otherJgbApps('techtalk').flatMap((app) => {
     const link = app.stores.find((store) => store.store === 'googlePlay')
-    return link ? [{ app, url: link.url }] : []
+    const amazon = app.stores.find((store) => store.store === 'amazonAppstore')
+    return link ? [{ app, url: link.url, amazonUrl: amazon?.url }] : []
   })
   return (
     <div className="border-t border-white/10 px-4 pb-8">
@@ -65,16 +66,16 @@ export default function JgbFooter() {
             </div>
           ))}
         </div>
-        {/* Aplikasyon nou yo sou Google Play, from the feed's apps list (a new app joins on the next build): icon, name,
+        {/* Aplikasyon nou yo (our apps), from the feed's apps list (a new app joins on the next build): icon, name,
             tagline and Google's official badge, unchanged (public/badges; Google has none in Kreyòl, so the English one).
             The PNG carries Google's clear space, so 48 px of image is a badge over Google's 28 px minimum. Hidden when there are none. */}
         {apps.length > 0 && (
           <section aria-labelledby="footer-jgb-apps" className="mt-8 border-t border-white/15 pt-8">
             <h3 id="footer-jgb-apps" className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-white/60">
-              Aplikasyon nou yo sou Google Play
+              Aplikasyon nou yo
             </h3>
             <ul className="grid auto-rows-fr gap-3 sm:grid-cols-2">
-              {apps.map(({ app, url }) => {
+              {apps.map(({ app, url, amazonUrl }) => {
                 const icon = appIconPath(app)
                 return (
                   <li key={app.id} className="flex min-w-0 items-center gap-3 rounded-2xl border border-white/15 bg-white/5 p-3">
@@ -87,18 +88,35 @@ export default function JgbFooter() {
                       <p className="font-bold whitespace-nowrap text-white">{app.name}</p>
                       <p className="mt-0.5 line-clamp-2 text-xs text-white/60">{TAGLINES_HT[app.id] ?? appTagline(app, 'ht')}</p>
                     </div>
-                    {/* Pinned right and centred; the PNG's clear space sits over the card's padding. */}
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="-my-1 -mr-1.5 block shrink-0 rounded-lg transition-opacity hover:opacity-90">
-                      <img
-                        src="/badges/google-play-en.png"
-                        alt={`Telechaje ${app.name} sou Google Play`}
-                        width={646}
-                        height={250}
-                        loading="lazy"
-                        decoding="async"
-                        className="block aspect-[646/250] h-11 w-auto max-w-none sm:h-12"
-                      />
-                    </a>
+                    <div className="flex shrink-0 flex-col items-end">
+                      {/* Pinned right and centred; the PNG's clear space sits over the card's padding. */}
+                      <a href={url} target="_blank" rel="noopener noreferrer" className="-my-1 -mr-1.5 block shrink-0 rounded-lg transition-opacity hover:opacity-90">
+                        <img
+                          src="/badges/google-play-en.png"
+                          alt={`Telechaje ${app.name} sou Google Play`}
+                          width={646}
+                          height={250}
+                          loading="lazy"
+                          decoding="async"
+                          className="block aspect-[646/250] h-11 w-auto max-w-none sm:h-12"
+                        />
+                      </a>
+                      {/* Amazon's official US badge, unchanged: 8 px under Google's, as tall as its visible badge and
+                          ending on the same line (the margins make up for Google's PNG's own clear space). */}
+                      {amazonUrl && (
+                        <a href={amazonUrl} target="_blank" rel="noopener noreferrer" className="mt-[5px] mr-[1.2px] block rounded-lg transition-opacity hover:opacity-90 sm:mr-[1.9px]">
+                          <img
+                            src="/badges/amazon-appstore-black-256.png"
+                            alt={`Telechaje ${app.name} sou Amazon Appstore`}
+                            width={256}
+                            height={75}
+                            loading="lazy"
+                            decoding="async"
+                            className="block h-[30px] w-auto max-w-none sm:h-8"
+                          />
+                        </a>
+                      )}
+                    </div>
                   </li>
                 )
               })}
