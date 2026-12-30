@@ -4,6 +4,23 @@ import Title from '~/components/Title'
 import { seo } from '~/utils/seo'
 import { breadcrumbJsonLd, jsonLd } from '~/utils/jsonld'
 
+/** Keep this true whenever the site collects, stores or shares anything new. */
+const SECTIONS = [
+  ['Ki moun nou ye', 'Tech Talk se yon pòdkas JGB Solutions ap jere.'],
+  [
+    'Sa nou kolekte, ak poukisa',
+    'Nou kolekte estatistik debaz sou vizit yo pou amelyore sit la. Si w kontakte nou oswa w patisipe nan yon pwojè kominote a, nou resevwa sa w voye a, pou reponn ou epi mennen pwojè a. Pa gen fòm ni kont sou sit la.',
+  ],
+  ['Cookie ak aparèy ou', 'Kontni YouTube, Spotify ak Facebook ki sou sit la ka mete pwòp cookie pa yo.'],
+  ['Piblisite ak estatistik', 'Nou pa mete piblisite pa nou. Nou sèvi ak estatistik Cloudflare ak Vercel.'],
+  [
+    'Ki moun ki resevwa done',
+    'Vercel (ebèjman ak estatistik), Cloudflare, YouTube (Google), Spotify, Facebook (kòmantè) ak wsrv.nl (imaj). Yo wè adrès IP ou epi yo suiv pwòp règ pa yo.',
+  ],
+  ['Konbyen tan nou kenbe yo', 'Otan sa nesesè pou rezon nou kolekte yo a.'],
+  ['Chwa ou ak dwa ou', 'Ou ka bloke cookie lòt sit yo nan navigatè w. Ekri nou pou wè, korije oswa efase enfòmasyon ou yo.'],
+] as const
+
 export const Route = createFileRoute('/privacy')({
   component: Kontak,
   head: () => {
@@ -43,105 +60,23 @@ function Kontak() {
               </svg>
             </div>
             <h1 className="text-3xl font-bold text-gray-800 mb-2">Politik Konfidansyalite</h1>
-            <p className="text-gray-600">Dènye aktyalizasyon: Desanm 31, 2025</p>
+            <p className="text-gray-600">Dènye aktyalizasyon: Desanm 29, 2026</p>
           </div>
         </div>
 
         {/* Content Cards */}
         <div className="space-y-6">
-          {/* Introduction */}
-          <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-            <div className="flex items-center mb-4">
-              <div className="w-8 h-8 bg-tt-blue rounded-full flex items-center justify-center mr-3">
-                <span className="text-white font-bold text-sm">1</span>
+          {SECTIONS.map(([title, text], index) => (
+            <div key={title} className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+              <div className="flex items-center mb-4">
+                <div className="w-8 h-8 bg-tt-blue rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                  <span className="text-white font-bold text-sm">{index + 1}</span>
+                </div>
+                <h2 className="text-2xl font-semibold text-gray-800">{title}</h2>
               </div>
-              <h2 className="text-2xl font-semibold text-gray-800">Entwodiksyon</h2>
+              <p className="text-gray-700 leading-relaxed ml-11">{text}</p>
             </div>
-            <p className="text-gray-700 leading-relaxed ml-11">
-              Nan Tech Talk, nou pran konfidansyalite w yo se yon bagay serye. Politik sa a eksplike ki jan nou trete nenpòt enfòmasyon yo kolekte nan pòdkas nou an ak sit entènèt la. Nou ap angaje nou pou pwoteje enfòmasyon pèsonèl w yo epi nou vle yo te transparan sou pratik done nou yo.
-            </p>
-          </div>
-
-          {/* Information Collection */}
-          <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-            <div className="flex items-center mb-4">
-              <div className="w-8 h-8 bg-tt-blue rounded-full flex items-center justify-center mr-3">
-                <span className="text-white font-bold text-sm">2</span>
-              </div>
-              <h2 className="text-2xl font-semibold text-gray-800">Enfòmasyon nou Kolekte</h2>
-            </div>
-            <div className="ml-11">
-              <p className="text-gray-700 mb-4">
-                Nou kolekte yon ti kantite enfòmasyon ki nesesè pou fè pòdkas nou an ak sit entènèt la mache. Sa a ka gen ladan l:
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Donn analitik debaz sou visit yo nan sit entènèt la ak entèraksyon itilizatè yo</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Adrès imèl si w chwazi pou nou kontakte nou nan fòm nou yo</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Enfòmasyon w yo bay volontèman lè w patisipe nan pwojè kominote nou yo</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Kòmante ak fidbak w yo pataje ak nou</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* How We Use Information */}
-          <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-            <div className="flex items-center mb-4">
-              <div className="w-8 h-8 bg-tt-blue rounded-full flex items-center justify-center mr-3">
-                <span className="text-white font-bold text-sm">3</span>
-              </div>
-              <h2 className="text-2xl font-semibold text-gray-800">Ki Jan Nou Itilize Enfòmasyon W yo</h2>
-            </div>
-            <div className="ml-11">
-              <p className="text-gray-700 mb-4">
-                Nenpòt enfòmasyon nou kolekte yo itilize sèlman pou:
-              </p>
-              <ul className="space-y-2">
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Amelyore kontni pòdkas nou an ak materyèl edikatif nou yo</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Kominike ak manm kominote a sou pwojè ak pwogram yo</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Amelyore eksperyans itilizatè a nan sit entènèt nou an</span>
-                </li>
-                <li className="flex items-start">
-                  <div className="w-2 h-2 bg-tt-blue rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                  <span className="text-gray-700">Reponn kesyon ak fidbak w yo</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Data Protection */}
-          <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
-            <div className="flex items-center mb-4">
-              <div className="w-8 h-8 bg-tt-blue rounded-full flex items-center justify-center mr-3">
-                <span className="text-white font-bold text-sm">4</span>
-              </div>
-              <h2 className="text-2xl font-semibold text-gray-800">Pwoteksyon Done</h2>
-            </div>
-            <div className="ml-11">
-              <p className="text-gray-700 leading-relaxed">
-                Nou aplike mezi sekirite ki apwopriye pou pwoteje enfòmasyon pèsonèl w yo kont aksè san otorizasyon, altèrasyon, divilgasyon, oswa destriksyon. Sepandan, pa gen okenn metòd transmisyon sou entènèt la ki 100% sekirite, epi nou pa ka garanti sekirite absoli.
-              </p>
-            </div>
-          </div>
+          ))}
 
           {/* Contact Information */}
           <div className="bg-tt-yellow rounded-2xl p-8 shadow-lg">
